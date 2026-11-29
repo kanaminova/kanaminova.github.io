@@ -94,7 +94,7 @@ body {
     padding: 16px;
     overflow-y: auto;
     background: #FEFAE5;
-    border-left: 2px solid #446A23;
+    border: 2px solid #446A23;
 }
 
 .profile-card {
