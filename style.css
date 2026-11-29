@@ -3,6 +3,7 @@
     box-sizing: border-box;
 }
 
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -544,4 +545,5 @@ body {
         gap: 6px 16px;
         text-align: center;
     }
+	
 }
