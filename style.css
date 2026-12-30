@@ -1,6 +1,37 @@
-﻿
+
 * {
     box-sizing: border-box;
+}
+
+/* cute green-and-cream scrollbars */
+.main-content,
+.sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: #70A641 #FEF7D8;
+    scrollbar-gutter: stable;
+}
+
+.main-content::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+    width: 12px;
+}
+
+.main-content::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track {
+    background: #FEF7D8;
+    border-left: 1px solid #E8DAC7;
+}
+
+.main-content::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb {
+    background: #B7D88B;
+    border: 2px solid #FEF7D8;
+    border-radius: 0;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #70A641;
 }
 
 
@@ -25,7 +56,7 @@ body {
     height: 100vh;
     margin: 0 auto;
     display: grid;
-    grid-template-rows: 76px minmax(0, 1fr) 50px;
+    grid-template-rows: 90px minmax(0, 1fr) 50px;
     gap: 12px;
     padding: 12px;
     background: #E8DAC7;
@@ -60,7 +91,8 @@ body {
     margin: 0;
     font-size: clamp(2rem, 2.6vw, 2.6rem);
     color: #446A23;
-    line-height: 1;
+    line-height: 1.2;
+    padding-top: 3px;
 }
 
 .greeting p {
@@ -546,4 +578,240 @@ body {
         text-align: center;
     }
 	
+}
+
+
+/* games page */
+
+.games-content {
+    padding: 28px;
+}
+
+.games-section {
+    max-width: 100%;
+}
+
+.games-heading {
+    margin-bottom: 20px;
+    padding: 20px 22px;
+    background: #FEFEFC;
+    border: 2px solid #446A23;
+}
+
+.games-heading h2 {
+    margin: 0 0 4px;
+    color: #446A23;
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+.games-heading p {
+    margin: 0;
+    color: #70A641;
+    font-size: 1.2rem;
+}
+
+.game-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.game-card {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    min-height: 180px;
+    padding: 14px;
+    background: #FEFEFC;
+    border: 2px solid #446A23;
+    transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.game-card:hover {
+    background: #FEFAE5;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0 #B7D88B;
+}
+
+/* itch.io embed test */
+.game-card-embed {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.game-card-embed:hover {
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+}
+
+.game-card-embed iframe {
+    display: block;
+    width: 100%;
+    max-width: 554px;
+    height: 169px;
+    border: 0;
+}
+
+.game-cover {
+    display: flex;
+    flex: 0 0 240px;
+    width: 240px;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px;
+    background: #D8C49F;
+    border: 2px solid #446A23;
+    box-shadow: 3px 3px 0 #B7D88B;
+}
+
+.game-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #F7EED9;
+}
+
+.game-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    padding: 4px 4px 4px 0;
+}
+
+.game-details h3 {
+    margin: 0 0 4px;
+    color: #446A23;
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+.game-details p {
+    margin: 0 0 10px;
+    color: #70A641;
+    font-size: 1.15rem;
+    line-height: 1.4;
+}
+
+.game-store-link {
+    display: inline-block;
+    margin-top: auto;
+    padding: 4px 10px;
+    background: #FEFAE5;
+    border: 1px solid #70A641;
+    color: #446A23;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.game-store-link:hover {
+    background: #B7D88B;
+    border-color: #446A23;
+    color: #354b5e;
+}
+
+.game-cover-placeholder {
+    background: #FEF7D8;
+    color: #70A641;
+    font-size: 5rem;
+}
+
+.coming-soon-label {
+    display: inline-block;
+    margin-top: auto;
+    padding: 3px 10px;
+    background: #FEF7D8;
+    border: 1px dashed #70A641;
+    color: #446A23;
+    font-size: 1.05rem;
+}
+
+@media (max-width: 700px) {
+    .games-content {
+        padding: 16px;
+    }
+
+    .game-card {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .game-cover {
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .game-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .game-details {
+        padding: 0;
+    }
+}
+
+/* Responsive itch.io game grid */
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.game-card-embed iframe {
+    width: 100%;
+    max-width: 554px;
+}
+
+
+/* latest YouTube video */
+.video-section {
+    margin-top: 28px;
+    padding: 22px;
+    background: #FEFEFC;
+    border: 2px solid #446A23;
+}
+
+.video-section > h2 {
+    margin: 0 0 14px;
+    color: #446A23;
+    font-size: 2rem;
+}
+
+.video-embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #FEFAE5;
+    border: 1px solid #446A23;
+}
+
+.video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
